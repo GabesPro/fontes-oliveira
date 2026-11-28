@@ -1,0 +1,536 @@
+/* 0. TIPOGRAFIA INSTITUCIONAL — REYHAN (arquivos locais) */
+@font-face {
+  font-family: 'Reyhan';
+  src: url("assets/fonts/web/Reyhan-Extralight.woff2") format("woff2"),
+       url("assets/fonts/original/Reyhan-Extralight.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Reyhan';
+  src: url("assets/fonts/web/Reyhan-ExtralightItalic.woff2") format("woff2"),
+       url("assets/fonts/original/Reyhan-ExtralightItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Reyhan';
+  src: url("assets/fonts/web/Reyhan-Light.woff2") format("woff2"),
+       url("assets/fonts/original/Reyhan-Light.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Reyhan';
+  src: url("assets/fonts/web/Reyhan-LightItalic.woff2") format("woff2"),
+       url("assets/fonts/original/Reyhan-LightItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Reyhan';
+  src: url("assets/fonts/web/Reyhan-Bold.woff2") format("woff2"),
+       url("assets/fonts/original/Reyhan-Bold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Reyhan';
+  src: url("assets/fonts/web/Reyhan-BoldItalic.woff2") format("woff2"),
+       url("assets/fonts/original/Reyhan-BoldItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Reyhan';
+  src: url("assets/fonts/web/Reyhan-Extrabold.woff2") format("woff2"),
+       url("assets/fonts/original/Reyhan-Extrabold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Reyhan';
+  src: url("assets/fonts/web/Reyhan-ExtraboldItalic.woff2") format("woff2"),
+       url("assets/fonts/original/Reyhan-ExtraboldItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Reyhan';
+  src: url("assets/fonts/web/Reyhan-Black.woff2") format("woff2"),
+       url("assets/fonts/original/Reyhan-Black.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Reyhan';
+  src: url("assets/fonts/web/Reyhan-BlackItalic.woff2") format("woff2"),
+       url("assets/fonts/original/Reyhan-BlackItalic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+}
+
+/* =========================================================
+   FONTES OLIVEIRA ADVOCACIA
+   Etapa 1: estrutura visual e responsividade
+   Personalize cores, fontes e medidas em :root.
+========================================================= */
+
+/* 1. PERSONALIZAÇÃO */
+:root {
+  --principal: #002554;
+  --secundaria: #213B8B;
+  --destaque: #5E82B7;
+  --fundo: #F5F7FA;
+  --branco: #FFFFFF;
+  --texto: #102B53;
+  --texto-suave: #536987;
+  --borda: #D7E0EF;
+
+  --fonte-titulos: 'Reyhan', sans-serif;
+  --fonte-textos: 'Reyhan', sans-serif;
+
+  --largura-maxima: 1400px;
+  --altura-header: 82px;
+  --raio: 14px;
+  --sombra: 0 12px 35px rgba(11, 40, 80, .10);
+  --transicao: .3s ease;
+  --margem-lateral: clamp(24px, 5vw, 75px);
+}
+
+/* 2. RESET E BASE */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--altura-header) + 18px); }
+body {
+  margin: 0;
+  background: var(--branco);
+  color: var(--texto);
+  font-family: var(--fonte-textos);
+  font-weight: 300;
+  line-height: 1.65;
+}
+body.menu-open { overflow: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.container {
+    width: min(
+        calc(100% - (var(--margem-lateral) * 2)),
+        var(--largura-maxima)
+    );
+
+    margin-inline: auto;
+}
+.section { scroll-margin-top: calc(var(--altura-header) + 12px); }
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 1000;
+  padding: 10px 14px; background: var(--branco); color: var(--principal);
+}
+.skip-link:focus { top: 12px; }
+
+/* 3. CABEÇALHO */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  min-height: var(--altura-header);
+  background: rgba(11, 40, 80, .98);
+  color: var(--branco);
+  box-shadow: 0 5px 22px rgba(0,0,0,.12);
+}
+.header__inner { min-height: var(--altura-header); display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.brand__symbol { color: #C7D8FF; font-size: 30px; font-weight: 800; letter-spacing: -13px; padding-right: 12px; transform: skewY(-12deg); }
+.brand__text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand__text strong { font-family: var(--fonte-titulos); font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.brand__text small { margin-top: 5px; text-align: right; font-size: 9px; font-weight: 700; letter-spacing: 2.5px; }
+.main-nav { display: flex; align-items: center; gap: clamp(14px, 2.1vw, 30px); }
+.main-nav a { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.88); transition: color var(--transicao); }
+.main-nav a:hover, .main-nav a:focus-visible { color: #AFC7FF; }
+.main-nav .nav-contact { padding: 10px 17px; border: 1px solid rgba(255,255,255,.5); border-radius: 30px; }
+.menu-toggle { display: none; }
+
+.brand__logo {
+    display: block;
+    width: 230px;
+    height: auto;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+/* 4. ELEMENTOS COMPARTILHADOS */
+.eyebrow { margin: 0 0 14px; color: var(--destaque); font-size: 10px; font-weight: 800; letter-spacing: 2.6px; }
+.eyebrow--light { color: #C2D4FF; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { font-family: var(--fonte-titulos); font-weight: 800; line-height: 1.2; }
+h2 { margin-bottom: 16px; font-size: clamp(27px, 3vw, 42px); letter-spacing: -.025em; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 44px; padding: 11px 20px; border: 0; border-radius: 30px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: transform var(--transicao), background var(--transicao), box-shadow var(--transicao);
+}
+.button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.16); }
+.button--primary { background: var(--destaque); color: var(--branco); }
+.button--primary:hover { background: var(--secundaria); }
+.button--dark { background: var(--principal); color: var(--branco); }
+.button--dark:hover { background: var(--secundaria); }
+
+/* 5. INÍCIO */
+.hero {
+  position: relative; isolation: isolate; min-height: min(690px, calc(100svh - var(--altura-header)));
+  display: flex; align-items: center; overflow: hidden; color: var(--branco);
+  background: linear-gradient(100deg, #061B36 0%, #0B2850 58%, #142F5B 100%);
+}
+.hero__background {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(4,20,42,.97) 0%, rgba(4,20,42,.78) 44%, rgba(4,20,42,.15) 100%),
+    url("assets/hero-justica.jpg") center 35% / cover no-repeat;
+  opacity: .95;
+}
+.hero__content { padding-block: 90px; }
+.hero h1 { max-width: 680px; margin-bottom: 20px; font-size: clamp(39px, 5.5vw, 72px); letter-spacing: -.025em; }
+.hero h1 span, .differentials h2 span { color: #9DBBFF; }
+.hero__description { max-width: 480px; margin-bottom: 28px; color: rgba(255,255,255,.9); font-size: clamp(14px, 1.2vw, 17px); }
+.hero__indicators { display: flex; align-items: center; gap: 10px; margin-top: 48px; }
+.hero__indicators i { width: 8px; height: 8px; border: 1px solid white; border-radius: 50%; }
+.hero__indicators i.is-active { width: 26px; border-radius: 10px; background: white; }
+
+/* 6. SOBRE */
+.about {
+  display: grid; grid-template-columns: minmax(300px, .85fr) minmax(0, 1.15fr);
+  min-height: 430px; background: var(--fundo);
+}
+.about__copy { align-self: center; padding: clamp(36px, 6vw, 90px); }
+.about__copy p:not(.eyebrow) { max-width: 490px; color: var(--texto-suave); }
+.about__image {
+  min-height: 430px;
+  background: linear-gradient(120deg, rgba(11,40,80,.12), rgba(11,40,80,.02)), url("assets/escritorio.jpg") center / cover no-repeat;
+}
+
+/* 7. ÁREAS DE ATUAÇÃO */
+.practice { display: grid; grid-template-columns: minmax(240px, .8fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 75px); padding-block: clamp(65px, 8vw, 110px); }
+.section-intro { align-self: center; }
+.section-intro h2 { max-width: 440px; }
+.section-intro > p:not(.eyebrow) { max-width: 390px; color: var(--texto-suave); }
+.section-intro .button { margin-top: 10px; }
+.practice__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.practice-card {
+  display: flex; align-items: flex-start; gap: 16px; min-height: 145px;
+  padding: 24px; border: 1px solid #E5EBF5; border-radius: var(--raio);
+  background: linear-gradient(135deg, #F2F5FC, #E8EEF9);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+.practice-card:hover { transform: translateY(-5px); box-shadow: var(--sombra); }
+.practice-card__icon { color: var(--secundaria); font-size: 34px; line-height: 1; }
+.practice-card h3 { margin: 0 0 8px; font-size: 17px; }
+.practice-card p { margin: 0; color: var(--texto-suave); font-size: 13px; }
+
+/* 8. DIFERENCIAIS */
+.differentials {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: 1.2fr .8fr;
+  min-height: 360px; overflow: hidden; color: var(--branco); background: var(--principal);
+}
+.differentials__content { align-self: center; padding: clamp(36px, 5vw, 75px); }
+.differentials h2 { margin-bottom: 35px; }
+.differentials__grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.differentials__grid article { padding: 0 14px; text-align: center; border-right: 1px solid rgba(255,255,255,.55); }
+.differentials__grid article:first-child { padding-left: 0; }
+.differentials__grid article:last-child { border: 0; }
+.differentials__grid .differential-icon {
+  display: grid; place-items: center; width: 66px; height: 66px;
+  margin: 0 auto 15px; border: 1px solid rgba(194,212,255,.42);
+  border-radius: 50%; color: #D8E4FA;
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.015));
+  transition: transform var(--transicao), border-color var(--transicao), background var(--transicao);
+}
+.differentials__grid .differential-icon svg {
+  display: block; width: 36px; height: 36px; fill: none;
+  stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round;
+}
+.differentials__grid article:hover .differential-icon {
+  transform: translateY(-3px); border-color: rgba(216,228,250,.9);
+  background: rgba(255,255,255,.12);
+}
+.differentials__grid h3 { margin: 0; font-size: 13px; line-height: 1.4; }
+.differentials__image { min-height: 360px; background: linear-gradient(90deg, rgba(11,40,80,.12), transparent), url("assets/diferenciais.jpg") center / cover no-repeat; }
+
+/* 9. BLOG */
+.blog { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0, 2fr); gap: 35px; padding-block: clamp(65px, 8vw, 105px); }
+.blog__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.blog-card { overflow: hidden; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--branco); transition: transform var(--transicao), box-shadow var(--transicao); }
+.blog-card:hover { transform: translateY(-5px); box-shadow: var(--sombra); }
+.blog-card__image { aspect-ratio: 16 / 9; background: linear-gradient(135deg, #DCE5F4, #AABBD6); }
+.blog-card__body { padding: 18px; }
+.blog-card time { color: var(--destaque); font-size: 11px; }
+.blog-card h3 { min-height: 54px; margin: 10px 0 16px; font-size: 16px; }
+.blog-card a { color: var(--destaque); font-size: 12px; font-weight: 700; }
+
+/* 10. CONTATO */
+.contact {
+  display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(30px, 5vw, 75px);
+  padding: clamp(38px, 6vw, 75px); color: var(--branco);
+  background: linear-gradient(110deg, rgba(6,27,56,.98), rgba(11,40,80,.92)), url("assets/contato.jpg") center / cover;
+}
+.contact__info { align-self: center; }
+.contact__info h2 { max-width: 370px; }
+.contact__info > p:not(.eyebrow) { color: rgba(255,255,255,.82); }
+.contact__details { display: grid; gap: 13px; margin: 25px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.contact__details li { display: flex; align-items: center; gap: 12px; overflow-wrap: anywhere; }
+.contact__details span { width: 20px; font-size: 18px; }
+.contact-form { display: grid; gap: 10px; padding-left: clamp(0px, 3vw, 45px); border-left: 1px solid rgba(255,255,255,.45); }
+.contact-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: 13px 15px; border: 1px solid #D7E0EF; border-radius: 7px;
+  outline: none; color: var(--texto); background: var(--branco); font-size: 13px;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: #8EAEF3; box-shadow: 0 0 0 3px rgba(142,174,243,.25); }
+.contact-form textarea { min-height: 110px; resize: vertical; }
+.contact-form .button { width: 100%; border-radius: 7px; }
+.form-note { margin: 0; color: rgba(255,255,255,.65); font-size: 10px; }
+
+/* 11. RODAPÉ */
+.site-footer { padding-block: 28px; color: var(--branco); background: #061B38; }
+.footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand--footer .brand__text strong { font-size: 19px; }
+.footer__inner > p { margin: 0; color: rgba(255,255,255,.82); font-size: 13px; }
+.social-links { display: flex; gap: 10px; }
+.social-links a { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; font-size: 12px; font-weight: 700; transition: background var(--transicao); }
+.social-links a:hover { background: var(--destaque); }
+
+/* 12. PLACEHOLDERS DE IMAGEM DO BLOG */
+.image-placeholder { position: relative; display: grid; place-items: center; color: rgba(11,40,80,.55); }
+.image-placeholder span { padding: 7px 10px; border-radius: 20px; background: rgba(255,255,255,.75); font-size: 11px; }
+
+
+/* Mais respiro nas seções */
+
+.about__copy {
+    padding: clamp(45px, 7vw, 110px);
+}
+
+.practice {
+    padding-inline: clamp(24px, 5vw, 75px);
+    gap: clamp(35px, 6vw, 90px);
+}
+
+.blog {
+    padding-inline: clamp(24px, 5vw, 75px);
+    gap: clamp(30px, 5vw, 70px);
+}
+
+.contact {
+    padding: clamp(45px, 6vw, 85px);
+}
+/* 13. RESPONSIVIDADE: TABLET */
+@media (max-width: 1000px) {
+  :root { --altura-header: 74px; }
+  .container { width: min(100% - 36px, var(--largura-maxima)); }
+  .main-nav { gap: 13px; }
+  .main-nav a { font-size: 12px; }
+  .practice { grid-template-columns: 1fr; }
+  .practice__grid { grid-template-columns: repeat(2, 1fr); }
+  .blog { grid-template-columns: 1fr; }
+  .blog__intro { max-width: 600px; }
+  .differentials { grid-template-columns: 1fr; }
+  .differentials__image { min-height: 230px; }
+}
+
+/* 14. RESPONSIVIDADE: CELULAR */
+@media (max-width: 700px) {
+  :root { --altura-header: 70px; }
+  .container { width: min(100% - 32px, var(--largura-maxima)); }
+  .brand__symbol { font-size: 25px; }
+  .brand__text strong { font-size: 17px; }
+  .brand__text small { font-size: 8px; }
+
+  .menu-toggle {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 44px; height: 44px; padding: 9px; border: 1px solid rgba(255,255,255,.4);
+    border-radius: 8px; background: transparent; cursor: pointer;
+  }
+  .menu-toggle span { display: block; width: 100%; height: 2px; border-radius: 2px; background: white; transition: transform var(--transicao), opacity var(--transicao); }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+
+  .main-nav {
+    position: absolute; top: var(--altura-header); left: 0; right: 0;
+    display: none; flex-direction: column; align-items: stretch; gap: 0;
+    padding: 10px 20px 20px; background: var(--principal);
+    box-shadow: 0 15px 20px rgba(0,0,0,.18);
+  }
+  .main-nav.is-open { display: flex; }
+  .main-nav a { padding: 14px 8px; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 14px; }
+  .main-nav .nav-contact { margin-top: 10px; text-align: center; border: 1px solid rgba(255,255,255,.45); }
+
+  .hero { min-height: 620px; min-height: min(700px, calc(100svh - var(--altura-header))); }
+  .hero__background {
+    background:
+      linear-gradient(90deg, rgba(4,20,42,.92), rgba(4,20,42,.62)),
+      url("assets/hero-justica.jpg") 62% center / cover no-repeat;
+  }
+  .hero__content { padding-block: 75px; }
+  .hero h1 { font-size: clamp(37px, 10vw, 54px); letter-spacing: -.02em; }
+  .hero__indicators { margin-top: 38px; }
+
+  .about { grid-template-columns: 1fr; }
+  .about__copy { padding: 55px 24px; }
+  .about__image { min-height: 260px; }
+
+  .practice { padding-block: 60px; }
+  .practice__grid { grid-template-columns: 1fr; }
+  .practice-card { min-height: 115px; padding: 20px; }
+
+  .differentials__content { padding: 55px 22px; }
+  .differentials__grid { grid-template-columns: repeat(2, 1fr); row-gap: 25px; }
+  .differentials__grid .differential-icon { width: 58px; height: 58px; margin-bottom: 12px; }
+  .differentials__grid .differential-icon svg { width: 32px; height: 32px; }
+  .differentials__grid article:nth-child(2) { border-right: 0; }
+  .differentials__grid article:nth-child(3) { padding-left: 0; }
+  .differentials__image { min-height: 190px; }
+
+  .blog { padding-block: 60px; }
+  .blog__grid { grid-template-columns: 1fr; }
+  .blog-card { display: grid; grid-template-columns: minmax(110px, .8fr) 1.2fr; }
+  .blog-card__image { height: 100%; min-height: 150px; aspect-ratio: auto; }
+  .blog-card__body { padding: 15px; }
+  .blog-card h3 { min-height: 0; font-size: 15px; }
+
+  .contact { grid-template-columns: 1fr; padding: 48px 22px; }
+  .contact-form { padding: 25px 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.4); }
+
+  .footer__inner { flex-direction: column; align-items: flex-start; }
+  .footer__inner > p { max-width: 330px; }
+}
+
+@media (max-width: 380px) {
+  .brand { gap: 8px; }
+  .brand__text strong { font-size: 15px; }
+  .hero h1 { font-size: 35px; }
+  .blog-card { grid-template-columns: 1fr; }
+  .blog-card__image { min-height: 165px; }
+}
+
+/* Respeita usuários que preferem menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 700px) {
+    .brand__logo {
+        width: 190px;
+        max-height: 55px;
+    }
+}
+
+
+/* 15. REFINAMENTOS TÉCNICOS E ACESSIBILIDADE */
+:focus-visible {
+  outline: 3px solid #9DBBFF;
+  outline-offset: 3px;
+}
+
+[hidden] { display: none !important; }
+
+.contact__details a {
+  text-decoration: underline;
+  text-decoration-color: rgba(255,255,255,.45);
+  text-underline-offset: 3px;
+}
+.contact__details a:hover { color: #C7D8FF; }
+
+.form-heading {
+  margin: 0 0 4px;
+  color: var(--branco);
+  font-family: var(--fonte-titulos);
+  font-size: 19px;
+  font-weight: 700;
+}
+.form-status {
+  min-height: 1.4em;
+  margin: 0;
+  color: rgba(255,255,255,.9);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.form-status[data-state="error"] { color: #FFD1D1; }
+.form-status[data-state="success"] { color: #D7F5E3; }
+
+.button--whatsapp {
+  margin-top: 22px;
+  background: #1F7A52;
+  color: #fff;
+}
+.button--whatsapp:hover { background: #176541; }
+
+.whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 999px;
+  background: #1F7A52;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform var(--transicao), background var(--transicao);
+}
+.whatsapp-float:hover { transform: translateY(-3px); background: #176541; }
+.whatsapp-float > span:first-child {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+@media (max-width: 700px) {
+  .whatsapp-float { right: 14px; bottom: 14px; min-height: 48px; padding-inline: 14px; }
+  .contact-form { min-width: 0; }
+  .contact__details li { align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .whatsapp-float, .button { transition: none; }
+}
+
+
+/* Equipe jurídica */
+.team { padding-block: clamp(65px, 8vw, 110px); background: var(--fundo-claro, #f7f7f5); }
+.team__intro { text-align: center; max-width: 760px; margin: 0 auto 36px; }
+.team__intro h2, .team__intro > p:not(.eyebrow) { margin-inline: auto; }
+.team__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: 1120px; margin-inline: auto; }
+.team-card { background: var(--branco, #fff); border: 1px solid rgba(0,0,0,.08); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,.045); }
+.team-card__photo { min-height: 280px; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: #e8e9eb; color: #62666c; }
+.team-card__body { padding: 24px; }
+.team-card__body h3 { margin: 0 0 5px; font-size: 20px; }
+.team-card__role { color: var(--secundaria, #6c7684); font-weight: 700; margin: 0 0 14px; }
+.team-card__body p:not(.team-card__role) { color: var(--texto-suave, #666); font-size: 14px; }
+.team-card__oab { font-size: 13px !important; font-weight: 700; margin-top: 18px; }
+@media (max-width: 760px) { .team__grid { grid-template-columns: 1fr; max-width: 460px; } .team-card__photo { min-height: 240px; } }
