@@ -218,6 +218,19 @@ h2 { margin-bottom: 16px; font-size: clamp(27px, 3vw, 42px); letter-spacing: -.0
   background: linear-gradient(120deg, rgba(11,40,80,.12), rgba(11,40,80,.02)), url("assets/escritorio.jpg") center / cover no-repeat;
 }
 
+/* Imagem da seção Sobre Nós */
+.about__image {
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.about__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
 /* 7. ÁREAS DE ATUAÇÃO */
 .practice { display: grid; grid-template-columns: minmax(240px, .8fr) minmax(0, 1.5fr); gap: clamp(28px, 5vw, 75px); padding-block: clamp(65px, 8vw, 110px); }
 .section-intro { align-self: center; }
@@ -610,3 +623,152 @@ h2 { margin-bottom: 16px; font-size: clamp(27px, 3vw, 42px); letter-spacing: -.0
   .security-modal__button { padding-inline: 12px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .security-modal[open] { animation: none; } }
+
+.team-card__photo {
+    overflow: hidden;
+}
+
+.team-card__photo {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.team-card__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+}
+
+@media (max-width: 760px) {
+    .team-card__photo img {
+        min-height: 240px;
+    }
+}
+/* Imagem da seção Diferenciais */
+.differentials__image {
+    overflow: hidden;
+}
+
+.differentials__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* =========================================================
+   17. IMAGENS RESPONSIVAS — AJUSTE CONSOLIDADO
+   Preserva a proporção das fotografias e evita cortes.
+========================================================= */
+
+/* SOBRE NÓS: imagem inteira, sem fundo duplicado */
+.about__image {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #F5F7FA;
+}
+
+.about__image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* DIFERENCIAIS: imagem inteira dentro da coluna */
+.differentials__image {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #F5F7FA;
+}
+
+.differentials__image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* EQUIPE: molduras uniformes, sem cortar os advogados */
+.team-card__photo {
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #F5F7FA;
+}
+
+.team-card__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Ajustes para telas menores */
+@media (max-width: 1000px) {
+    .about__image {
+        min-height: 0;
+    }
+
+    .differentials__image {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 700px) {
+    .about__image {
+        min-height: 0;
+    }
+
+    .about__image img {
+        width: 100%;
+        height: auto;
+    }
+
+    .differentials__image {
+        min-height: 0;
+    }
+
+    .differentials__image img {
+        width: 100%;
+        height: auto;
+    }
+
+    .team-card__photo {
+        aspect-ratio: 4 / 5;
+        min-height: 0;
+    }
+
+    .team-card__photo img {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+    }
+}
